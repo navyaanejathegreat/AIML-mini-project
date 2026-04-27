@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Dashboard | ML Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="main">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <h1 class="title">STUDENT PERFORMANCE</h1>
+        <p class="subtitle">Machine Learning Analytics Dashboard</p>
+        
+        <!-- RUN BUTTON -->
+        <form method="post">
+            <button class="run-btn" type="submit">▶ RUN ANALYSIS</button>
+        </form>
+    </div>
+
+    {% if data %}
+
+    <!-- ===== METRICS CARDS ===== -->
+    <div class="grid">
+        <div class="card">
+            <p>Dataset Size</p>
+            <h2>{{ data.size }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Students Passed</p>
+            <h2>{{ data.passed }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Students Failed</p>
+            <h2>{{ data.failed }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Classification Accuracy</p>
+            <h2>{{ data.acc }}%</h2>
+        </div>
+
+        <div class="card">
+            <p>Regression MSE</p>
+            <h2>{{ data.mse }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Regression RMSE</p>
+            <h2>{{ data.rmse }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Avg Math Score</p>
+            <h2>{{ data.avg_math }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Avg Reading Score</p>
+            <h2>{{ data.avg_reading }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Avg Writing Score</p>
+            <h2>{{ data.avg_writing }}</h2>
+        </div>
+    </div>
+
+    <!-- ===== VISUALIZATIONS ===== -->
+
+    <div class="section">
+        <h2>📊 Correlation Heatmap</h2>
+        <div class="plot-container">
+            <img src="{{ data.heatmap }}" class="plot" alt="Correlation Heatmap">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📉 Regression Analysis: Actual vs Predicted</h2>
+        <div class="plot-container">
+            <img src="{{ data.regression }}" class="plot" alt="Actual vs Predicted">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📊 Residual Plot</h2>
+        <div class="plot-container">
+            <img src="{{ data.residual }}" class="plot" alt="Residual Plot">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎯 Confusion Matrix</h2>
+        <div class="plot-container">
+            <img src="{{ data.confusion }}" class="plot" alt="Confusion Matrix">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📌 K-Means Clustering</h2>
+        <div class="plot-container">
+            <img src="{{ data.cluster }}" class="plot" alt="Clustering Visualization">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>👥 Score Distribution by Gender</h2>
+        <div class="plot-container">
+            <img src="{{ data.gender_dist }}" class="plot" alt="Gender Distribution">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📚 Impact of Test Preparation</h2>
+        <div class="plot-container">
+            <img src="{{ data.prep_impact }}" class="plot" alt="Test Preparation Impact">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎓 Parental Education Impact</h2>
+        <div class="plot-container">
+            <img src="{{ data.parent_edu }}" class="plot" alt="Parental Education">
+        </div>
+    </div>
+
+    {% else %}
+
+
+    {% endif %}
+
+</div>
+
+<script>
+    // Add smooth scroll animation for plots
+    document.addEventListener('DOMContentLoaded', function() {
+        const plots = document.querySelectorAll('.plot');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        entry.target.style.transition = 'opacity 0.6s, transform 0.6s';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        plots.forEach(plot => {
+            observer.observe(plot);
+        });
+    });
+</script>
+
+</body>
+</html>
