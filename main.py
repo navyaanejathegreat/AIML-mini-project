@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 from sklearn.linear_model import LinearRegression, LogisticRegression, SGDRegressor
 from sklearn.cluster import KMeans
@@ -25,14 +25,14 @@ print(df.describe())
 df = df.dropna()
 
 le = LabelEncoder()
-for col in df.select_dtypes(include='object'):
+for col in df.select_dtypes(include=['object','string']):
     df[col] = le.fit_transform(df[col])
 
 # Feature Engineering
 df["avg_score"] = (df["math score"] + df["reading score"] + df["writing score"]) / 3
 
 # ================= EDA PLOTS =================
-sns.pairplot(df)
+sns.pairplot(df[['math score', 'reading score', 'writing score']])
 plt.show()
 
 plt.figure()
@@ -41,6 +41,7 @@ plt.title("Correlation Matrix")
 plt.show()
 
 # ================= FEATURES =================
+df["final_score"] = df["avg_score"]
 X = df.drop("final_score", axis=1)
 y = df["final_score"]
 
